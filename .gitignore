@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+*.pem
+*.key
+*.p12
+.env*

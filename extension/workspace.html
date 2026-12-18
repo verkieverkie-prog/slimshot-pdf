@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SlimShot PDF | Workspace</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="ui.css" />
+    <script type="module" src="workspace.mjs"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="32" height="32" /><strong
+          >SlimShot PDF</strong
+        ><span class="tag" id="tier">Free</span>
+      </div>
+      <button id="close">Discard &amp; close</button>
+    </header>
+    <main>
+      <p class="eyebrow">Local workspace</p>
+      <h1>Screenshot packet</h1>
+      <p class="sub">
+        Captures stay in this tab’s memory. Closing or reloading it discards
+        them. Downloaded files stay on your device.
+      </p>
+      <div class="layout">
+        <aside>
+          <section>
+            <h2>Pages <small id="count">0 / 1</small></h2>
+            <ol id="pages"></ol>
+            <p>
+              To capture, open a website in this window and click the SlimShot
+              toolbar button.
+            </p>
+            <div class="row">
+              <button id="up">Move up</button
+              ><button id="down">Move down</button>
+            </div>
+            <button id="remove">Delete selected page</button>
+          </section>
+          <section>
+            <h2>Export</h2>
+            <label for="target">PDF size target <small>Pro</small></label
+            ><select id="target">
+              <option value="0">Manual · no target</option>
+              <option value="500000">500 kB</option>
+              <option value="1000000">1 MB</option>
+              <option value="2000000">2 MB</option>
+              <option value="5000000">5 MB</option>
+            </select>
+            <label for="quality">Manual JPEG quality <small>Pro</small></label>
+            <select id="quality"><option value="0.55">55%</option><option value="0.72">72%</option><option value="0.82" selected>82%</option><option value="0.95">95%</option></select>
+            <label for="width">Manual maximum width <small>Pro</small></label>
+            <select id="width"><option>850</option><option>1440</option><option selected>2000</option><option>3200</option></select>
+            <p id="size" role="status"></p>
+            <p class="note">
+              Targets apply to the whole PDF. Inspect text before sharing a
+              smaller file.
+            </p>
+            <button class="primary" id="pdf">Download PDF</button
+            ><button id="png">Download selected PNG</button>
+          </section>
+        </aside>
+        <div class="column">
+          <section>
+            <div class="row between">
+              <h2>Page editor</h2>
+              <span id="dims" class="tag">No capture</span>
+            </div>
+            <p id="empty">
+              Capture a visible tab to start. Cover sensitive details with solid
+              black rectangles before exporting.
+            </p>
+            <fieldset id="editing" disabled>
+              <legend>Markup tools</legend>
+              <div class="row tools">
+                <label
+                  ><input
+                    type="radio"
+                    name="tool"
+                    value="redact"
+                    checked
+                  />Redact</label
+                ><label
+                  ><input
+                    type="radio"
+                    name="tool"
+                    value="highlight"
+                  />Highlight</label
+                ><label
+                  ><input type="radio" name="tool" value="arrow" />Arrow</label
+                ><button id="undo">Undo</button
+                ><button id="clear">Clear marks</button>
+              </div>
+              <p>
+                Drag on the image to mark it. Review every page before sharing.
+              </p>
+              <div class="stage" id="stage" hidden>
+                <canvas id="editor" aria-label="Screenshot editor"></canvas
+                ><canvas
+                  id="overlay"
+                  aria-label="Drag across the image to place a mark"
+                ></canvas>
+              </div>
+              <label for="caption">Page caption <small>Pro</small></label
+              ><input
+                type="text"
+                maxlength="160"
+                id="caption" autocomplete="off" spellcheck="false"
+                placeholder="Optional caption"
+              />
+            </fieldset>
+          </section>
+          <section id="previewPanel" hidden>
+            <div class="row between">
+              <h2>Encoded PDF preview</h2>
+              <label><input type="checkbox" id="actual" /> Actual pixels</label>
+            </div>
+            <div class="preview">
+              <img
+                id="preview"
+                alt="Selected page as encoded in the downloadable PDF"
+                hidden
+              />
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="license">
+        <h2>SlimShot Pro</h2>
+        <p>
+          Pro adds up to 20 ordered pages, captions, size targets and an encoded
+          preview. Planned price: $24 once. No checkout is available in this
+          build.
+        </p>
+        <p><a href="https://verkieverkie-prog.github.io/slimshot-pdf/pro.html?src=ext" target="_blank" rel="noopener noreferrer">See Pro details and request a checkout link</a></p>
+        <details>
+          <summary>Manage offline license</summary>
+          <p>
+            Have a signed license? Paste it here. Only the license is saved in
+            this Firefox profile.
+          </p>
+          <label for="token">Signed license</label
+          ><input
+            id="token"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="8192"
+          />
+          <div class="row">
+            <button id="activate">Verify license</button
+            ><button id="forget">Forget license</button>
+          </div>
+          <p id="licenseStatus" role="status"></p>
+        </details>
+      </section>
+      <p class="notice" role="status" id="status"></p>
+    </main>
+  </body>
+</html>

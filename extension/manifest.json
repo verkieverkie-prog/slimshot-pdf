@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SlimShot PDF",
+  "version": "0.1.0",
+  "description": "Capture the visible tab, cover sensitive details and export a local PDF or PNG. Optional paid Pro adds ordered packets and file-size previews.",
+  "permissions": ["activeTab", "storage"],
+  "incognito": "not_allowed",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "slimshot-pdf@verkieverkie-prog.github.io",
+      "strict_min_version": "126.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "action": {
+    "default_title": "SlimShot PDF",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

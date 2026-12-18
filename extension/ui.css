@@ -1,0 +1,271 @@
+:root {
+  color-scheme: light;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #173933;
+  background: #f5f7f3;
+  --line: #becdc5;
+  --green: #174d42;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+p {
+  margin: 0 0 0.75rem;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+p {
+  color: #476057;
+}
+button,
+select,
+input[type="text"],
+input[type="password"] {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  color: #173933;
+}
+button {
+  font-weight: 640;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--green);
+  background: #edf5ef;
+}
+button.primary {
+  background: var(--green);
+  color: white;
+  border-color: transparent;
+}
+button.primary:hover:not(:disabled) {
+  background: #216250;
+}
+button:disabled,
+input:disabled,
+select:disabled,
+fieldset:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+fieldset:disabled button:disabled {
+  opacity: 1;
+}
+:focus-visible {
+  outline: 3px solid #137e67;
+  outline-offset: 2px;
+}
+.top {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem clamp(1rem, 5vw, 5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.15rem;
+  letter-spacing: -0.035em;
+}
+.tag,
+small,
+.eyebrow {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.tag,
+small {
+  background: #e7eee8;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.4rem;
+}
+.eyebrow {
+  text-transform: uppercase;
+  color: #497460;
+}
+.sub {
+  max-width: 70ch;
+}
+.between {
+  justify-content: space-between;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 2rem clamp(1rem, 5vw, 5rem);
+}
+section {
+  padding: 1.2rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+label {
+  font-weight: 580;
+}
+aside button,
+aside select,
+.popup button,
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  margin-top: 0.45rem;
+}
+aside .row button {
+  width: auto;
+  flex: 1;
+}
+.note,
+.tools + p,
+aside p {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.tools label {
+  border-radius: 0.4rem;
+  background: #edf3ed;
+  padding: 0.4rem;
+}
+.tools input {
+  accent-color: var(--green);
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: #edf1ec;
+  border: 1px solid var(--line);
+  margin: 0.6rem 0 1rem;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+ol {
+  padding: 0;
+  list-style: none;
+}
+ol li button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+ol [aria-current="true"] {
+  background: #e0f0e6;
+  border-color: #427961;
+}
+.preview {
+  overflow: auto;
+  max-height: 70vh;
+}
+.preview img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.preview img.actual {
+  max-width: none;
+}
+[hidden] {
+  display: none !important;
+}
+.license {
+  max-width: 60rem;
+}
+.license summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.license .row {
+  margin-top: 0.6rem;
+}
+.notice:not(:empty) {
+  position: sticky;
+  bottom: 1rem;
+  background: #153c37;
+  color: white;
+  padding: 0.65rem 1rem;
+  border-radius: 0.6rem;
+  width: fit-content;
+  max-width: 100%;
+}
+.popup {
+  width: 310px;
+  padding: 1.15rem;
+}
+.popup h1 {
+  font-size: 1.65rem;
+  margin-top: 1rem;
+}
+.popup p {
+  font-size: 0.9rem;
+}
+.popup #status:empty {
+  display: none;
+}
+.popup #status {
+  margin: 0.8rem 0 0;
+  color: #7a3b16;
+}
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .column {
+    grid-row: 1;
+  }
+  .top button {
+    font-size: 0.85rem;
+  }
+  main {
+    padding-top: 1.4rem;
+  }
+}

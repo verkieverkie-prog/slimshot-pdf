@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SlimShot PDF</title>
+    <link rel="stylesheet" href="ui.css" />
+    <script type="module" src="popup.mjs"></script>
+  </head>
+  <body class="popup">
+    <header class="brand">
+      <img src="icon.svg" width="32" height="32" alt="" /><strong
+        >SlimShot PDF</strong
+      >
+    </header>
+    <h1>Capture this view</h1>
+    <p>Only the visible part of this tab. Nothing is uploaded.</p>
+    <button class="primary" id="capture">Capture visible tab</button
+    ><button id="open">Open workspace</button>
+    <p id="status" role="status"></p>
+  </body>
+</html>
